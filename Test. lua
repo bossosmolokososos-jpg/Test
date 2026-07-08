@@ -1,0 +1,17 @@
+local button = script.Parent -- TextButton
+local plant = workspace:WaitForChild("Plant") -- 
+
+button.MouseButton1Click:Connect(function()
+    if not plant or not plant:IsA("Model") then
+        return
+    end
+
+    local clone = plant:Clone()
+    clone.Parent = plant.Parent
+
+    if plant.PrimaryPart then
+        clone:PivotTo(plant:GetPivot() * CFrame.new(6, 0, 0))
+    else
+        warn("У модели не задан PrimaryPart.")
+    end
+end)
